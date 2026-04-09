@@ -15,4 +15,14 @@ def deleteSetting(settings, key):
     pass
 
 def viewSettings(settings):
-    pass
+    if len(list(settings)) == 0:
+        return "No settings available."
+    
+    settingsMessage = "Current User Settings: \n"
+    
+    for key, value in settings.items():
+        settingsMessage += f"{key.title()}: {value}\n"
+    
+    return settingsMessage
+
+print(viewSettings({}))
