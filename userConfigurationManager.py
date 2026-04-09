@@ -24,7 +24,11 @@ def updateSettings(settings, updatedSetting):
     return f"Setting '[{key}]' updated to '[{value}]'"
 
 def deleteSetting(settings, key):
-    pass
+    if settings.get(key) == None:
+        return "Setting not found!"
+    
+    del settings[key]
+    return f"Setting '[{key.lower()}]' deleted successfully!"
 
 def viewSettings(settings):
     if len(list(settings)) == 0:
@@ -41,4 +45,6 @@ print(viewSettings(testSettings))
 print(addSettings(testSettings,("wifi", "on")))
 print(viewSettings(testSettings))
 print(updateSettings(testSettings, ("wifi", "off")))
+print(viewSettings(testSettings))
+print(deleteSetting(testSettings, "wifi"))
 print(viewSettings(testSettings))
