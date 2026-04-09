@@ -7,9 +7,12 @@ testSettings = {
 
 def addSettings(settings, newSetting):
     key = newSetting[0].lower()
+    value = newSetting[1].lower()
     if not settings.get(key) == None:
         return f"String '[{key}]' already exists! Cannot add a new setting with this name."
-    pass
+    
+    settings[key] = value
+    return f"Setting '[{key}]' added with value '[{value}]' successfully!"
 
 def updateSettings(settings, updatedSetting):
     pass
