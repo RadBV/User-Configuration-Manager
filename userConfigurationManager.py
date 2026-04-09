@@ -15,7 +15,13 @@ def addSettings(settings, newSetting):
     return f"Setting '[{key}]' added with value '[{value}]' successfully!"
 
 def updateSettings(settings, updatedSetting):
-    pass
+    key = updatedSetting[0].lower()
+    value = updatedSetting[1].lower()
+    if settings.get(key) == None:
+        return f"Setting '[{key}]' does not exist! Cannot update a non-existing setting."
+    
+    settings[key] = value
+    return f"Setting '[{key}]' updated to '[{value}]'"
 
 def deleteSetting(settings, key):
     pass
@@ -32,4 +38,7 @@ def viewSettings(settings):
     return settingsMessage.strip()
 
 print(viewSettings(testSettings))
-print(addSettings(testSettings,("theme", "light")))
+print(addSettings(testSettings,("wifi", "on")))
+print(viewSettings(testSettings))
+print(updateSettings(testSettings, ("wifi", "off")))
+print(viewSettings(testSettings))
