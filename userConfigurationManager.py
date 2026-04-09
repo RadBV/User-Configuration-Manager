@@ -5,10 +5,13 @@ testSettings = {
     'volume': 'high'
     }
 
-def addSettings(setting, newSetting):
+def addSettings(settings, newSetting):
+    key = newSetting[0].lower()
+    if not settings.get(key) == None:
+        return f"String '[{key}]' already exists! Cannot add a new setting with this name."
     pass
 
-def updateSettings(setting, updatedSetting):
+def updateSettings(settings, updatedSetting):
     pass
 
 def deleteSetting(settings, key):
@@ -23,6 +26,7 @@ def viewSettings(settings):
     for key, value in settings.items():
         settingsMessage += f"{key.title()}: {value}\n"
     
-    return settingsMessage
+    return settingsMessage.strip()
 
-print(viewSettings({}))
+print(viewSettings(testSettings))
+print(addSettings(testSettings,("theme", "light")))
